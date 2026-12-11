@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: foodtrace-piloto
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PERSISTENCE_MODE
+        value: supabase
+      - key: SUPABASE_PRIVATE_BUCKET
+        value: foodtrace-private
+      - key: TRUST_PROXY
+        value: "0"
+      - key: MAX_IN_FLIGHT_REQUESTS
+        value: "12"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: READINESS_TOKEN
+        generateValue: true
+      - key: PILOT_ACCESS_CODE
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
